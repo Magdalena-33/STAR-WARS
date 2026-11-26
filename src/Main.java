@@ -2,6 +2,7 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
         int MAX_FIL_YODA = 10;
         int MAX_COL_YODA = 10;
@@ -13,6 +14,10 @@ public class Main {
         char MURO = 'M';
         char VADER = 'V';
         char POCIMA = 'P';
+        char CORAZON = 'C';
+        char LLAVE = 'L';
+        char META = 'M';
+
         boolean yodaActive = true;
         boolean dmActive = false;
         // NO VOY A UTILIZAR FUNCIONES/PROCEDIMIENTOS
@@ -59,6 +64,21 @@ public class Main {
             } while (tableroYoda[filaAl][colAl] != LIBRE);
             tableroYoda[filaAl][colAl] = POCIMA;
         }
+        for (int i = 0; i < 5; i++) {
+            do {
+                filaAl = aleat.nextInt(MAX_FIL_YODA);
+                colAl = aleat.nextInt(MAX_COL_YODA);
+            }while (tableroYoda[filaAl][colAl] != LIBRE);
+            tableroYoda[filaAl][colAl] = CORAZON;
+        }
+        for (int i = 0; i < 3; i++) {
+            do {
+                filaAl = aleat.nextInt(MAX_FIL_YODA);
+                colAl = aleat.nextInt(MAX_COL_YODA);
+            }while (tableroYoda[filaAl][colAl] != LIBRE);
+            tableroYoda[filaAl][colAl] = LLAVE;
+        }
+        tableroYoda[9][9] = META;
 
         // ================= TABLERO DM =================
         for (int i = 0; i < MAX_FIL_DM; i++) {
@@ -97,9 +117,35 @@ public class Main {
             } while (tableroDM[filaAl][colAl] != LIBRE);
             tableroDM[filaAl][colAl] = POCIMA;
         }
+        for (int i = 0; i < 5; i++) {
+            do {
+                filaAl = aleat.nextInt(MAX_FIL_YODA);
+                colAl = aleat.nextInt(MAX_COL_YODA);
+            }while (tableroDM[filaAl][colAl] != LIBRE);
+            tableroDM[filaAl][colAl] = CORAZON;
+        }
+        for (int i = 0; i < 3; i++) {
+            do {
+                filaAl = aleat.nextInt(MAX_FIL_YODA);
+                colAl = aleat.nextInt(MAX_COL_YODA);
+            }while (tableroYoda[filaAl][colAl] != LIBRE);
+            tableroYoda[filaAl][colAl] = LLAVE;
+        }
+        tableroDM[9][9] = META;
+        for (int i = 0; i < 3; i++) {
+            do {
+                filaAl = aleat.nextInt(MAX_FIL_YODA);
+                colAl = aleat.nextInt(MAX_COL_YODA);
+            }while (tableroYoda[filaAl][colAl] != LIBRE);
+            tableroYoda[filaAl][colAl] = LLAVE;
+        }
 
         int vidasYoda = 10;
         int vidasDM = 10;
+        int llavesYoda = 0;
+        int llavesDM = 0;
+        boolean hayGanador = false;
+        boolean cambiarTurno = false;
         Scanner lector = new Scanner(System.in);
         System.out.println("EMPIEZA EL JUEGO!!");
 
@@ -132,6 +178,18 @@ public class Main {
                     case 'D':
                         columnaOficialYoda = columnaOficialYoda + 1;
                         break;
+                    case 'H':
+                        columnaOficialYoda = columnaOficialYoda + 2;
+                        break;
+                    case 'G':
+                        columnaOficialYoda = columnaOficialYoda - 2;
+                        break;
+                    case 'Y':
+                        filaOficialYoda = filaOficialYoda - 2;
+                        break;
+                    case 'B':
+                        filaOficialYoda = filaOficialYoda + 2;
+                        break;
                 }
                 // Y SI YODA SE SALE DEL TABLERO ??????????????????
                 if (filaOficialYoda < 0 ||
@@ -150,7 +208,7 @@ public class Main {
                     } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == POCIMA) {
                         tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
                         tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
-                        vidasYoda++;
+                        vidasYoda=vidasYoda + 2;
                     } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == VADER) {
                         tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
                         tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
@@ -158,8 +216,32 @@ public class Main {
                     } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == LIBRE) {
                         tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
                         tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
+                    } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == CORAZON) {
+                        tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
+                        tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
+                        vidasYoda++;
+                    } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == LLAVE) {
+                        tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
+                        tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
+                        llavesYoda++;
+                        System.out.println("Tienes " + llavesYoda + "/3");
+                    } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == META) {
+                        if (llavesYoda >=3) {
+                            tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
+                            tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
+                            System.out.println("HAS LLEGADO A LA META!!!!");
+                            hayGanador = true;
+                        }else {
+                            System.out.println("LA META ESTA CERRADA Y TIENES " + llavesYoda);
+                            filaOficialYoda = filaAnteriorYoda;
+                            columnaOficialYoda = colAnteriorYoda;
+                            cambiarTurno = false;
+                        }
                     }
                 }
+
+
+
                 // CAMBIO DE TABLERO
                 yodaActive = false;
                 dmActive = true;
@@ -190,6 +272,18 @@ public class Main {
                     case 'D':
                         columnaOficialDM = columnaOficialDM + 1;
                         break;
+                    case 'H':
+                        columnaOficialDM = columnaOficialDM + 2;
+                        break;
+                    case 'G':
+                        columnaOficialDM = columnaOficialDM - 2;
+                        break;
+                    case 'Y':
+                        filaOficialDM = filaOficialDM - 2;
+                        break;
+                    case 'B':
+                        filaOficialDM = filaOficialDM + 2;
+                        break;
                 }
                 // Y SI DM SE SALE DEL TABLERO ??????????????????
                 if (filaOficialDM < 0 ||
@@ -216,7 +310,13 @@ public class Main {
                     } else if (tableroDM[filaOficialDM][columnaOficialDM] == LIBRE) {
                         tableroDM[filaOficialDM][columnaOficialDM] = DM;
                         tableroDM[filaAnteriorDM][colAnteriorDM] = LIBRE;
+                    } else if (tableroYoda[filaOficialDM][columnaOficialDM] == CORAZON) {
+                        tableroYoda[filaOficialDM][columnaOficialDM] = DM;
+                        tableroYoda[filaAnteriorDM][colAnteriorDM] = LIBRE;
+                        vidasYoda++;
                     }
+
+
                 }
                 // CAMBIO DE TABLERO
                 yodaActive = true;
